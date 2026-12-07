@@ -30,8 +30,8 @@ defined('MOODLE_INTERNAL') || die();
 
 $plugin->component    = 'availability_workshopattendance';
 $plugin->version      = 2026120700;
-$plugin->requires     = 2022041900; // Moodle 4.0+
+$plugin->requires     = 2022041900; // Moodle 4.0+.
 $plugin->supported    = [400, 503];
 $plugin->maturity     = MATURITY_STABLE;
 $plugin->release      = '1.0.5'; // Declares Moodle 5.3 support.
-$plugin->dependencies = ['local_workshops' => 2026072400]; // local_workshops v1.0.32 or later.
+$plugin->dependencies = ['local_workshops' => 2026072400]; // Local_workshops v1.0.32 or later.

@@ -31,7 +31,6 @@ namespace availability_workshopattendance;
  * Front-end class.
  */
 class frontend extends \core_availability\frontend {
-
     /** Booking statuses used by Workshop Scheduler, mapped to their lang string keys. */
     const STATUSES = [
         'Booked'     => 'status_booked',
@@ -61,14 +60,21 @@ class frontend extends \core_availability\frontend {
      * @param \section_info|null $section Section being edited, if any.
      * @return array [workshops, statuses]
      */
-    protected function get_javascript_init_params($course, ?\cm_info $cm = null,
-            ?\section_info $section = null) {
+    protected function get_javascript_init_params(
+        $course,
+        ?\cm_info $cm = null,
+        ?\section_info $section = null
+    ) {
         global $DB;
 
         $context = \context_course::instance($course->id);
         $workshops = [];
-        $records = $DB->get_records('local_workshops', null, 'workshopname ASC, id ASC',
-            'id, workshopcode, workshopname, status, courseid');
+        $records = $DB->get_records(
+            'local_workshops',
+            null,
+            'workshopname ASC, id ASC',
+            'id, workshopcode, workshopname, status, courseid'
+        );
         foreach ($records as $w) {
             $label = format_string($w->workshopname, true, ['context' => $context]);
             if (trim((string)$w->workshopcode) !== '') {

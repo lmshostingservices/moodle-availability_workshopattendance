@@ -30,8 +30,6 @@
 
 namespace availability_workshopattendance;
 
-defined('MOODLE_INTERNAL') || die();
-
 /**
  * Availability condition based on Workshop Scheduler booking status.
  */
@@ -49,7 +47,7 @@ class condition extends \core_availability\condition {
      */
     public function __construct(\stdClass $structure) {
         $this->workshopid = isset($structure->workshopid) ? (int) $structure->workshopid : 0;
-        $this->status     = isset($structure->status)     ? (string) $structure->status   : 'Attended';
+        $this->status     = isset($structure->status) ? (string) $structure->status : 'Attended';
     }
 
     /**

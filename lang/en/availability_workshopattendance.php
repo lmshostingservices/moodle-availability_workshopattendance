@@ -24,31 +24,21 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['pluginname']           = 'Workshop attendance';
-$string['title']                = 'Workshop attendance';
 $string['description']          = 'Allow access based on a student\'s booking status in a workshop.';
-
-// Condition form labels.
-$string['label_workshop']       = 'Workshop';
 $string['label_status']         = 'Booking status';
+$string['label_workshop']       = 'Workshop';
 $string['linkedworkshops']      = 'Workshops linked to this course';
+$string['missingworkshopid']    = 'Select a workshop for the Workshop attendance condition.';
 $string['otherworkshops']       = 'Other workshops';
-
-// Booking statuses (labels for the stored Workshop Scheduler values).
-$string['status_booked']        = 'Booked';
-$string['status_confirmed']     = 'Confirmed';
-$string['status_waitlisted']    = 'Waitlisted';
-$string['status_attended']      = 'Attended';
-$string['status_cancelled']     = 'Cancelled';
-$string['status_noshow']        = 'No Show';
-
-// Condition descriptions shown to students / teachers.
+$string['pluginname']           = 'Workshop attendance';
+$string['privacy:metadata']     = 'The Workshop Attendance availability condition plugin does not store any personal data. It reads booking status data from the Workshop Scheduler plugin (local_workshops).';
 $string['requires_attended']    = 'You must have a booking status of <strong>{$a->status}</strong> in the workshop <strong>{$a->workshop}</strong>.';
 $string['requires_notattended'] = 'You must NOT have a booking status of <strong>{$a->status}</strong> in the workshop <strong>{$a->workshop}</strong>.';
-
-// Error strings.
-$string['missingworkshopid']    = 'Select a workshop for the Workshop attendance condition.';
+$string['status_attended']      = 'Attended';
+$string['status_booked']        = 'Booked';
+$string['status_cancelled']     = 'Cancelled';
+$string['status_confirmed']     = 'Confirmed';
+$string['status_noshow']        = 'No Show';
+$string['status_waitlisted']    = 'Waitlisted';
+$string['title']                = 'Workshop attendance';
 $string['unknownworkshop']      = '(Unknown workshop)';
-
-// Privacy.
-$string['privacy:metadata']     = 'The Workshop Attendance availability condition plugin does not store any personal data. It reads booking status data from the Workshop Scheduler plugin (local_workshops).';

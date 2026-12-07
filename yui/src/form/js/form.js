@@ -3,7 +3,7 @@
  *
  * @module moodle-availability_workshopattendance-form
  */
-M.availability_workshopattendance = M.availability_workshopattendance || {};
+M.availability_workshopattendance = M.availability_workshopattendance || {}; // eslint-disable-line camelcase
 
 /**
  * @class M.availability_workshopattendance.form
@@ -41,7 +41,9 @@ M.availability_workshopattendance.form.initInner = function(workshops, statuses)
 
 M.availability_workshopattendance.form.getNode = function(json) {
     var component = 'availability_workshopattendance';
-    var i, w, linked = '', other = '';
+    var i, w;
+    var linked = '';
+    var other = '';
 
     for (i = 0; i < this.workshops.length; i++) {
         w = this.workshops[i];
