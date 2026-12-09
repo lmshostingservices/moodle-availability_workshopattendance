@@ -3,6 +3,11 @@
 All notable changes to availability_workshopattendance are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [v1.0.6] - 2026-12-09
+
+### Changed
+- Works with Workshop Scheduler (local_workshops) 1.0.45, which renamed its bookings table to `local_workshops_participants`. The condition reads the new table, and still reads the old `local_workshop_participants` table on sites running an older Workshop Scheduler. Nothing to do after upgrading.
+
 ## [v1.0.5] - 2026-12-07
 
 ### Changed
