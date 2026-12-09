@@ -80,10 +80,11 @@ class condition extends \core_availability\condition {
             return $not ? true : false;
         }
 
-        // Check local_workshop_participants for userid + workshopid + bookingstatus.
+        // Check the Workshops bookings table for userid + workshopid + bookingstatus.
+        $table = self::participants_table();
         $result = $DB->record_exists_sql(
             "SELECT id
-               FROM {local_workshop_participants}
+               FROM {{$table}}
               WHERE workshopid   = :workshopid
                 AND userid       = :userid
                 AND bookingstatus = :status",
@@ -95,6 +96,25 @@ class condition extends \core_availability\condition {
         );
 
         return $not ? !$result : $result;
+    }
+
+    /**
+     * Name of the Workshops bookings table.
+     *
+     * Workshops 1.0.45 renamed local_workshop_participants to local_workshops_participants.
+     * Sites still on an older Workshops release keep the old name.
+     *
+     * @return string Table name without prefix.
+     */
+    protected static function participants_table(): string {
+        global $DB;
+        static $table = null;
+        if ($table === null) {
+            $dbman = $DB->get_manager();
+            $table = $dbman->table_exists('local_workshops_participants')
+                ? 'local_workshops_participants' : 'local_workshop_participants';
+        }
+        return $table;
     }
 
     /**

@@ -47,7 +47,7 @@ Combine it with other conditions (dates, grades, completion) using Moodle's usua
 
 ## How it works
 
-The condition stores the selected workshop ID and booking status with the activity or section. When Moodle checks access, it looks in `local_workshop_participants` for a booking with that workshop ID, the learner's Moodle user ID and that booking status.
+The condition stores the selected workshop ID and booking status with the activity or section. When Moodle checks access, it looks in the Workshop Scheduler bookings table (`local_workshops_participants`, or `local_workshop_participants` before Workshop Scheduler 1.0.45) for a booking with that workshop ID, the learner's Moodle user ID and that booking status.
 
 Points to note:
 
